@@ -155,7 +155,8 @@ function graph(hormone,addlabel,initgraph) {
 
     // Scales — xVal is days by default in the backend. Convert based on timeMode
     var xValDays = ThyrosimGraph.getXVal(comp);
-    var xVal = xValDays * getTimeMultiplier();
+    //var xVal = xValDays * getTimeMultiplier();
+    var xVal = parseFloat(ThyrosimGraph.getXVal(comp));
     var yVal = ThyrosimGraph.getYVal(hormone,comp);
     var yEnd = ThyrosimGraph.getEndVal(yVal);
     var x = d3.scale.linear().domain([0,xVal]).range([0,w]);
@@ -234,7 +235,8 @@ function graph(hormone,addlabel,initgraph) {
                 .attr("text-anchor","middle")
                 .attr("transform","translate("+xT2+","+yT2+")")
                 .style("font","16px sans-serif")
-                .text(getTimeLabel());
+                //.text(getTimeLabel());
+                .text('Days');
         }
 
         // Add x-axis to graph
@@ -332,7 +334,8 @@ function graph(hormone,addlabel,initgraph) {
 
             // Line
             var line = d3.svg.line()
-                .x(function(d,i) {return x(valuesT[i]/getTimeDivisor());})
+                //.x(function(d,i) {return x(valuesT[i]/getTimeDivisor());})
+                .x(function(d,i) {return x(valuesT[i]/24);})
                 .y(function(d,i) {return y(d);});
 
             // Update line
@@ -351,10 +354,12 @@ function graph(hormone,addlabel,initgraph) {
                 .attr("class","dot"+color)
                 .attr("fill","transparent")
                 .attr("r",7)
-                .attr("cx",function(d,i) {return x(valuesT[i]/getTimeDivisor());})
+                // .attr("cx",function(d,i) {return x(valuesT[i]/getTimeDivisor());})
+                .attr("cx",function(d,i) {return x(valuesT[i]/24);})
                 .attr("cy",function(d,i) {return y(d);})
                 .on("mouseover",function(d,i) {
-                    var thisX = valuesT[i]/getTimeDivisor();
+                    // var thisX = valuesT[i]/getTimeDivisor();
+                    var thisX = valuesT[i]/24;
                     var dL = d3.event.pageX+12;
                     var dT = d3.event.pageY;
 
@@ -371,7 +376,8 @@ function graph(hormone,addlabel,initgraph) {
                         .duration(200)
                         .style("opacity",0.8);
                     tooltip.html(hormone+': '+f(d)+'<br>'
-                                +'Time ('+getTimeLabel()+'): '+f(thisX))
+                                //+'Time ('+getTimeLabel()+'): '+f(thisX))
+                                +'Time (Days): '+f(thisX))
                         .style("left",dL+"px")
                         .style("top", dT+"px");
                 })
@@ -538,22 +544,22 @@ function getExperimentStr(exp) {
 
     // The default Thyrosim example.
     if (exp == "experiment-default") {
-        return "experiment="+exp+"&thysim=Thyrosim";
+        return "experiment="+exp+"&thysim=Thyrosim"+"&mode="+timeMode;
     }
 
     // The default ThyrosimJr example.
     if (exp == "experiment-default-jr") {
-        return "experiment="+exp+"&thysim=ThyrosimJr";
+        return "experiment="+exp+"&thysim=ThyrosimJr"+"&mode="+timeMode;
     }
 
     // The DiStefano-Jonklaas 2019 Example-1. Only relevant for Thyrosim.
     if (exp == "experiment-DiJo19-1") {
-        return "experiment="+exp+"&thysim=Thyrosim";
+        return "experiment="+exp+"&thysim=Thyrosim"+"&mode="+timeMode;
     }
 
     // Hashimoto's patient example from Figure 7 of 2026 pThyrosim Frontiers paper. For pThyrosim.
     if (exp == "experiment-Hashimoto-F7") {
-        return "experiment="+exp+"&thysim=Thyrosim";
+        return "experiment="+exp+"&thysim=Thyrosim"+"&mode="+timeMode;
     }
 
     return false;
@@ -1045,7 +1051,8 @@ function updateTimeLabels() {
     $('.infusion-rate-unit').text(getTimeDivisor() === 1 ? 'hr' : 'day');
 
     // Update x-axis label
-    d3.selectAll('.x-axis-label').text(labelPlural);
+    //d3.selectAll('.x-axis-label').text(labelPlural);
+    d3.selectAll('.x-axis-label').text("Days");
 
     // Update simulation time tooltip
     if (getTimeDivisor() === 1) {

@@ -9,6 +9,7 @@ import org.apache.commons.math3.ode.nonstiff.DormandPrince853Integrator;
 import org.apache.commons.math3.ode.sampling.StepHandler;
 import org.apache.commons.math3.ode.sampling.StepInterpolator;
 
+
 /**
  * UpdatedThyrosim – patient-specific p-THYROSIM kernel.
  *
@@ -643,7 +644,7 @@ public class Thyrosim implements FirstOrderDifferentialEquations
         p[81] = inf4;  // T3 IV infusion rate
 
         // --- Anthropometric personalisation (optional) ---
-        if (args.length >= 81) {
+        if (args.length >= 81 && !args[78].equals("-")) {
             double  height = Double.parseDouble(args[78]);
             double  weight = Double.parseDouble(args[79]);
             boolean isMale = args[80].equals("1");
@@ -653,6 +654,9 @@ public class Thyrosim implements FirstOrderDifferentialEquations
         // --- Integrate ---
         final Thyrosim ode = new Thyrosim(p);
         final double[] fp  = p;
+
+        // 1 = hours, 0 = days
+        double outStep = Double.parseDouble(args[81]); 
 
         StepHandler stepHandler = new StepHandler() {
             public void init(double t0, double[] y0, double t) {}
@@ -668,7 +672,9 @@ public class Thyrosim implements FirstOrderDifferentialEquations
         };
 
         double[] qEnd = Arrays.copyOf(q, q.length);
-        FirstOrderIntegrator foi = makeIntegrator();
+        FirstOrderIntegrator foi = (outStep > 0)
+            ? new DormandPrince853Integrator(1e-8, outStep, 1e-10, 1e-10)
+            : makeIntegrator();
         foi.addStepHandler(stepHandler);
         foi.integrate(ode, t1, q, t2, qEnd);
     }

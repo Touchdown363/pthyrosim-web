@@ -209,7 +209,7 @@ Bolus and intravenous infusion inputs also can be added, for exploratory
 research and teaching demonstrations.
 
 p-THYROSIM also introduces anthropometric inputs for height and weight, and hours 
-(up to 100 days) and days (up to 1000 days) support.
+(up to 240 days) and days (up to 1000 days) support.
 
 For easy comparisons, the interface includes facility for superimposing two sets
 of simulation results.
@@ -699,7 +699,7 @@ EOF
 Simulation Time:
 <input type="text" id="simtime" name="simtime" value="120">
 <span class="simtime-unit">Hours</span>
-<label id="simtime-info" title="Simulation Time must be &le; 2400 hours (100 days) in hours mode, or &le; 1000 days in days mode.">
+<label id="simtime-info" title="Simulation Time must be &le; 5760 hours (240 days) in hours mode, or &le; 1000 days in days mode.">
   <img class="info-icon-l" src="../img/info.svg" alt="info">
 </label>
 EOF
@@ -759,7 +759,7 @@ Time Scale:
     Days
   </label>
 </span>
-<label title="Toggle the time scale between hours and days for all graphs and inputs.">
+<label title="Toggle the time scale between hours and days for all inputs.">
   <img class="info-icon-l" src="../img/info.svg" alt="info">
 </label>
 EOF

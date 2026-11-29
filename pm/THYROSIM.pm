@@ -256,6 +256,7 @@ sub processForm {
 
     my $form = $self->getFormParams($data);
     $self->setLvl1('thysim',$form->{thysim}) if exists $form->{thysim};
+    $self->setLvl2('anthro','mode',$form->{mode}) if exists $form->{mode};
 
     # Check for experiment
     if (exists $form->{experiment}) {
@@ -1369,7 +1370,7 @@ sub getParams {
 # DESCRIPTION:
 #   Get anthropometric parameters formatted for command line.
 #   Supplements getParams
-#   * Returns empty string if not in hours mode or if values not set.
+#   * Returns 4-value string if not in hours mode or if values not set.
 # 
 #====================================================================
 sub getAnthroString {
@@ -1379,11 +1380,12 @@ sub getAnthroString {
     my $weight = $self->getLvl2('anthro','weight');
     my $sex    = $self->getLvl2('anthro','sex');
     my $mode   = $self->getLvl2('anthro','mode') // 'days';
+    my $step   = $mode eq 'hours' ? 1 : 0;
     if (defined $height && defined $weight && defined $sex) {
         my $sexBool = ($sex eq 'M' || $sex eq 'male') ? 1 : 0;
-        return "$height $weight $sexBool";
+        return "$height $weight $sexBool $step";
     }
-    return "";
+    return "- - - $step";
 }
 
 #====================================================================
