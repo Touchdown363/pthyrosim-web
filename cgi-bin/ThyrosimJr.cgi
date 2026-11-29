@@ -34,14 +34,14 @@ BEGIN {
 # Initialize page
 #====================================================================
 use lib $ENV{DOCUMENT_ROOT}."/$F_ROOT/pm";
-use THYROSIM;
-use THYROWEB;
+use pthyrosim;
+use pthyrosimweb;
 
-my $ts = THYROSIM->new(setshow => 'default',
+my $ts = pthyrosim->new(setshow => 'default',
                        docRoot => $ENV{DOCUMENT_ROOT},
                        fRoot   => $F_ROOT,
                        thysim  => 'ThyrosimJr');
-my $tw = THYROWEB->new(THYROSIM => $ts);
+my $tw = pthyrosimweb->new(THYROSIM => $ts);
 
 my $q = new CGI();
 

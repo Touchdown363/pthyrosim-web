@@ -12,21 +12,21 @@ use v5.10; use strict; use warnings;
 use Data::Dumper;
 
 use lib "../pm";
-use THYROSIM;
+use pthyrosim;
 
-my $thsim = THYROSIM->new(setshow    => 'default',
+my $thsim = pthyrosim->new(setshow    => 'default',
                           docRoot    => '/home/www',
                           fRoot      => 'thyrosimon',
-                          thysim     => 'Thyrosim',
+                          thysim     => 'pthyrosim',
                           loadParams => 1);
 
 # In a normal browser setting, these are done in $thsim->_processForm().
 $thsim->loadParams();
 $thsim->loadConversionFactors();
 
-my $cmd = "java -cp .:/home/www/thyrosimon/java/commons-math3-3.6.1.jar:"
+my $cmd = "java -cp .:/home/www/thyrosimon/java/commonsmath3.jar:"
         . "/home/www/thyrosimon/java/ "
-        . "edu.ucla.distefanolab.thyrosim.algorithm.Thyrosim"
+        . "edu.ucla.distefanolab.pthyrosim.algorithm.pthyrosim"
         . " 0.322114215761171 0.201296960359917 0.63896741190756"
         . " 0.00663104034826483 0.0112595761822961 0.0652960640300348"
         . " 1.7882958476437 7.05727560072869 7.05714474742141 0 0 0 0"
